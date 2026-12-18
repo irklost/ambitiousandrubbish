@@ -1,2 +1,2 @@
-# Ambitious And Rubbish
+# Ambitious & Rubbish
 
