@@ -1,0 +1,41 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { tagTitle } from "../data/disciplines";
+
+interface Props {
+    entry: CollectionEntry<"work">;
+}
+
+const { entry } = Astro.props;
+const { data, id } = entry;
+const href = `/work/${id}/`;
+---
+
+<figure class="card" data-tags={data.tags.join(" ")}>
+    {data.embed ? (
+        <iframe
+            src={data.embed}
+            title={data.title}
+            loading="lazy"
+            allowfullscreen
+        ></iframe>
+    ) : data.cover ? (
+        <a href={href}>
+            <img src={data.cover} alt={data.title} loading="lazy" />
+        </a>
+    ) : null}
+    <figcaption>
+        <a href={href}>{data.title}</a>, {data.date.getFullYear()}
+        {data.description && (
+            <>
+                <br />
+                {data.description}
+            </>
+        )}
+        <span class="tags">
+            {data.tags.map((t) => (
+                <a href={`/tags/${t}/`}>{tagTitle(t)}</a>
+            ))}
+        </span>
+    </figcaption>
+</figure>

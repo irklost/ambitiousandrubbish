@@ -1,0 +1,39 @@
+---
+import Base from "../layouts/Base.astro";
+import { site } from "../data/site";
+---
+
+<Base title="About">
+    <h1>About</h1>
+
+    <article class="prose">
+        <img
+            src="/images/about.jpg"
+            alt={`Portrait of ${site.name}`}
+            width="320"
+        />
+
+        <p>
+            I'm {site.name}, a multi-disciplinary artist based in CITY. My work
+            moves between photography, film, drawing, painting, code, music,
+            DJing, mathematics, and writing, and the connections between them
+            are what interest me most.
+        </p>
+
+        <p>
+            A paragraph on your approach, influences, or what you're working on
+            now.
+        </p>
+
+        <h2>Selected</h2>
+        <ul>
+            <li>EXHIBITION or SCREENING, VENUE, YEAR</li>
+            <li>RELEASE or PUBLICATION, LABEL or OUTLET, YEAR</li>
+            <li>RESIDENCY or AWARD, YEAR</li>
+        </ul>
+
+        <p>
+            <a href="/contact/">Get in touch &rarr;</a>
+        </p>
+    </article>
+</Base>

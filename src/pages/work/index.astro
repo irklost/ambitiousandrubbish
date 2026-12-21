@@ -1,0 +1,82 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import WorkCard from "../../components/WorkCard.astro";
+import { disciplines } from "../../data/disciplines";
+
+const entries = (await getCollection("work")).sort(
+    (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+
+// Only show chips for tags that have at least one piece
+const used = new Set(entries.flatMap((e) => e.data.tags));
+const tags = disciplines.filter((d) => used.has(d.slug));
+---
+
+<Base title="Work">
+    <h1>Work</h1>
+
+    <div class="chips" role="group" aria-label="Filter by tag">
+        {tags.map((t) => (
+            <button
+                type="button"
+                class="chip"
+                data-tag={t.slug}
+                aria-pressed="false"
+            >
+                {t.title}
+            </button>
+        ))}
+        <button type="button" class="chip" id="clear" hidden>
+            Clear
+        </button>
+    </div>
+
+    <p id="empty" hidden>
+        Nothing matches all of the selected tags.
+    </p>
+
+    <div class="grid" id="grid">
+        {entries.map((entry) => (
+            <WorkCard entry={entry} />
+        ))}
+    </div>
+</Base>
+
+<script>
+    const chips =
+        document.querySelectorAll<HTMLButtonElement>(".chip[data-tag]");
+    const cards = document.querySelectorAll<HTMLElement>("#grid .card");
+    const clear = document.getElementById("clear")!;
+    const empty = document.getElementById("empty")!;
+    const active = new Set<string>();
+
+    function apply() {
+        let shown = 0;
+        cards.forEach((card) => {
+            const tags = (card.dataset.tags ?? "").split(" ");
+            // every = must have ALL selected tags; use some for ANY
+            const match = [...active].every((t) => tags.includes(t));
+            card.hidden = !match;
+            if (match) shown++;
+        });
+        chips.forEach((c) =>
+            c.setAttribute("aria-pressed", String(active.has(c.dataset.tag!))),
+        );
+        clear.hidden = active.size === 0;
+        empty.hidden = shown > 0;
+    }
+
+    chips.forEach((chip) =>
+        chip.addEventListener("click", () => {
+            const t = chip.dataset.tag!;
+            active.has(t) ? active.delete(t) : active.add(t);
+            apply();
+        }),
+    );
+
+    clear.addEventListener("click", () => {
+        active.clear();
+        apply();
+    });
+</script>

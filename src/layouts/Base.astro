@@ -1,0 +1,67 @@
+---
+import "../styles/style.css";
+import "katex/dist/katex.min.css";
+import { site } from "../data/site";
+
+interface Props {
+    title?: string;
+    description?: string;
+}
+
+const siteName = site.name;
+const { title, description = site.tagline } = Astro.props;
+
+const pageTitle = title ? `${title} | ${siteName}` : siteName;
+
+const path = Astro.url.pathname;
+const nav = [
+    { href: "/work/", label: "Work" },
+    { href: "/about/", label: "About" },
+    { href: "/contact/", label: "Contact" },
+];
+const isCurrent = (href: string) => path.startsWith(href);
+---
+
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="description" content={description} />
+        <title>{pageTitle}</title>
+    </head>
+    <body>
+        <header>
+            <a class="logo" href="/">
+                {siteName}
+            </a>
+            <nav class="main-nav" aria-label="Main">
+                {nav.map((item) => (
+                    <a
+                        href={item.href}
+                        aria-current={isCurrent(item.href) ? "page" : undefined}
+                    >
+                        {item.label}
+                    </a>
+                ))}
+            </nav>
+        </header>
+
+        <main>
+            <slot />
+        </main>
+
+        <footer>
+            <p id="copyright">
+                &copy; {new Date().getFullYear()} {siteName}
+            </p>
+        </footer>
+
+        <script>
+            const el = document.getElementById("copyright");
+            const copyrightOwner = "Ambitious & Rubbish";
+            if (el)
+                el.textContent = `© ${new Date().getFullYear()} ${copyrightOwner}`;
+        </script>
+    </body>
+</html>

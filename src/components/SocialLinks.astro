@@ -1,0 +1,12 @@
+---
+import { site } from "../data/site";
+---
+
+<nav class="social" aria-label="Social links">
+    <a href={`mailto:${site.email}`}>Email</a>
+    {site.social.map((s) => (
+        <a href={s.href} target="_blank" rel="noopener noreferrer">
+            {s.label}
+        </a>
+    ))}
+</nav>
